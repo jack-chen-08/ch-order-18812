@@ -1,5 +1,5 @@
 [cases] solution: PASS (passed=10)
-[initial] starter: FAIL failed=7 passed=3
+[initial] starter: FAIL failed=8 passed=2
 [variant] overlay: PASS (passed=10)
 [mutant M1] D1 排序方向写反（升序）: CAUGHT
 [mutant M2] D2 状态筛选被吃掉（返回全部）: CAUGHT

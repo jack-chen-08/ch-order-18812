@@ -1,7 +1,7 @@
 # 包体检（18812）
 
 matrix: exit=0 末行：MATRIX: OK
-test_package: exit=0 末行：8 passed in 19.86s
+test_package: exit=0 末行：8 passed in 21.97s
 static_precheck: exit=0 末行：注：mode=static_precheck 只证明包部件齐，行为正确性看 verifier 实跑（evidence/03-reference.txt）。
 
 注：static_precheck 是降级路径（不 build / 不起服务 / 不开浏览器），不能代替 verifier 实跑；
