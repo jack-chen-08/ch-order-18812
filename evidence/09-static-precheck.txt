@@ -1,0 +1,11 @@
+mode=static_precheck
+  PASS  部件齐（缺 []）
+  PASS  验证器用例数 = 10（应 10）
+  PASS  隐藏夹具 3 合法 / 4 非法
+  PASS  变异体 6 条（应 6）
+  PASS  变异体 must_fail 都指向存在的用例
+  PASS  验证器里没有 DISABLE_* 旁路开关
+  PASS  验证器不 import 被测应用代码
+  PASS  evidence/matrix.json 四态判定齐（solution PASS / initial FAIL / variant PASS / 6 mutant CAUGHT）
+== static_precheck: 8/8 PASS, 0 MISS ==
+注：mode=static_precheck 只证明包部件齐，行为正确性看 verifier 实跑（evidence/03-reference.txt）。

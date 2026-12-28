@@ -1,0 +1,37 @@
+# mutants · 6 变异体逐个回退一处修复（每个都必须被抓红）
+
+## M1 · D1 排序方向写反（升序）
+复跑：python3 scripts/run_matrix.py --only mutants  # 或 VC_APP=<副本> pytest verifier/test_fix_defects.py -q -k "test_02_d1_list_order_newest_first"
+期望：必须红（must_fail = ['test_02_d1_list_order_newest_first']）
+实跑：exit=1 末行：1 failed, 9 deselected in 33.97s
+判定：CAUGHT（被抓住）
+
+## M2 · D2 状态筛选被吃掉（返回全部）
+复跑：python3 scripts/run_matrix.py --only mutants  # 或 VC_APP=<副本> pytest verifier/test_fix_defects.py -q -k "test_03_d2_status_filter"
+期望：必须红（must_fail = ['test_03_d2_status_filter']）
+实跑：exit=1 末行：1 failed, 9 deselected in 35.67s
+判定：CAUGHT（被抓住）
+
+## M3 · D3 建单去掉 qty 范围校验
+复跑：python3 scripts/run_matrix.py --only mutants  # 或 VC_APP=<副本> pytest verifier/test_fix_defects.py -q -k "test_04_d3_post_validation"
+期望：必须红（must_fail = ['test_04_d3_post_validation']）
+实跑：exit=1 末行：1 failed, 9 deselected in 32.40s
+判定：CAUGHT（被抓住）
+
+## M4 · D4 状态迁移不校验合法性
+复跑：python3 scripts/run_matrix.py --only mutants  # 或 VC_APP=<副本> pytest verifier/test_fix_defects.py -q -k "test_06_d4_transition_rules"
+期望：必须红（must_fail = ['test_06_d4_transition_rules']）
+实跑：exit=1 末行：1 failed, 9 deselected in 34.00s
+判定：CAUGHT（被抓住）
+
+## M5 · D5 统计只算待审批行（口径错）
+复跑：python3 scripts/run_matrix.py --only mutants  # 或 VC_APP=<副本> pytest verifier/test_fix_defects.py -q -k "test_07_d5_stats_full_scope"
+期望：必须红（must_fail = ['test_07_d5_stats_full_scope']）
+实跑：exit=1 末行：1 failed, 9 deselected in 48.01s
+判定：CAUGHT（被抓住）
+
+## M6 · D6 dataDir 写死 cwd/data（忽略 DATA_DIR）
+复跑：python3 scripts/run_matrix.py --only mutants  # 或 VC_APP=<副本> pytest verifier/test_fix_defects.py -q -k "test_08_d6_data_dir_volume_and_append"
+期望：必须红（must_fail = ['test_08_d6_data_dir_volume_and_append']）
+实跑：exit=1 末行：1 failed, 9 deselected in 41.60s
+判定：CAUGHT（被抓住）

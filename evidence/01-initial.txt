@@ -1,0 +1,67 @@
+# initial · 初始 workspace（starter，应红）
+
+复跑命令：VC_APP=<包根>/starter python3 -m pytest verifier/test_fix_defects.py -q --tb=short
+期望：FAIL（D1–D6 对应的用例必红）
+实跑：pytest exit=1 末行：8 failed, 2 passed in 57.33s
+
+--- 原始输出（末尾 60 行）---
+=================================== FAILURES ===================================
+______________________ test_02_d1_list_order_newest_first ______________________
+test_fix_defects.py:64: in test_02_d1_list_order_newest_first
+    assert ok, "D1 排序：列表应按 date 倒序、同日期 id 倒序 —— " + why
+E   AssertionError: D1 排序：列表应按 date 倒序、同日期 id 倒序 —— 顺序不对：期望 ['R-1005', 'R-1004', 'R-1003', 'R-1002', 'R-1001']，实际 ['R-1001', 'R-1002', 'R-1003', 'R-1004', 'R-1005']
+E   assert False
+___________________________ test_03_d2_status_filter ___________________________
+test_fix_defects.py:87: in test_03_d2_status_filter
+    assert all(r.get("status") == st for r in part), f"?status={st} 混进了别的状态：{part[:3]}"
+E   AssertionError: ?status=pending 混进了别的状态：[{'id': 'R-1001', 'item': 'A4 复印纸', 'dept': '研发部', 'qty': 2, 'status': 'pending', 'date': '2026-12-20'}, {'id': 'R-1002', 'item': '白板笔', 'dept': '市场部', 'qty': 5, 'status': 'approved', 'date': '2026-12-21'}, {'id': 'R-1003', 'item': '订书机', 'dept': '研发部', 'qty': 1, 'status': 'rejected', 'date': '2026-12-22'}]
+E   assert False
+E    +  where False = all(<generator object test_03_d2_status_filter.<locals>.<genexpr> at 0x76f775c50900>)
+__________________________ test_04_d3_post_validation __________________________
+test_fix_defects.py:118: in test_04_d3_post_validation
+    assert code == 400, f"非法载荷应 400，实际 {code}：{b} → {body}"
+E   AssertionError: 非法载荷应 400，实际 201：{'item': '打印纸', 'dept': '行政部', 'qty': 0} → {'id': 'R-1006', 'item': '打印纸', 'dept': '行政部', 'qty': 0, 'status': 'pending', 'date': '2026-12-28'}
+E   assert 201 == 400
+________________________ test_05_d3_post_creates_valid _________________________
+test_fix_defects.py:133: in test_05_d3_post_creates_valid
+    assert row["item"] == "装订夹" and row["dept"] == "行政部", f"item/dept 要 trim：{row}"
+E   AssertionError: item/dept 要 trim：{'id': 'R-1007', 'item': '  装订夹  ', 'dept': ' 行政部 ', 'qty': 4, 'status': 'pending', 'date': '2026-12-26'}
+E   assert ('  装订夹  ' == '装订夹'
+E     
+E     - 装订夹
+E     +   装订夹  )
+_________________________ test_06_d4_transition_rules __________________________
+test_fix_defects.py:153: in test_06_d4_transition_rules
+    assert len(pend) >= 2 and rej and appr, f"需要 pending×2 / rejected / approved 各至少一条：{[r.get('id') for r in rows]}"
+E   AssertionError: 需要 pending×2 / rejected / approved 各至少一条：['R-1007']
+E   assert (1 >= 2)
+E    +  where 1 = len(['R-1007'])
+_________________________ test_07_d5_stats_full_scope __________________________
+test_fix_defects.py:202: in test_07_d5_stats_full_scope
+    assert ok, why
+E   AssertionError: stats.total 期望 1，实际 0
+E   assert False
+____________________ test_08_d6_data_dir_volume_and_append _____________________
+test_fix_defects.py:226: in test_08_d6_data_dir_volume_and_append
+    assert len(rows) == before + 2, f"连建两条应 +2（接口条数）：{before} → {len(rows)}"
+E   AssertionError: 连建两条应 +2（接口条数）：1 → 1
+E   assert 1 == (1 + 2)
+E    +  where 1 = len([{'id': 'R-1009', 'item': '追加B', 'dept': '行政部', 'qty': 2, ...}])
+_____________________________ test_09_hidden_cases _____________________________
+test_fix_defects.py:258: in test_09_hidden_cases
+    assert body.get(k) == p[k].strip(), f"{k} 要 trim：{body.get(k)!r}"
+E   AssertionError: item 要 trim：'  中性笔  '
+E   assert '  中性笔  ' == '中性笔'
+E     
+E     - 中性笔
+E     +   中性笔
+=========================== short test summary info ============================
+FAILED test_fix_defects.py::test_02_d1_list_order_newest_first - AssertionErr...
+FAILED test_fix_defects.py::test_03_d2_status_filter - AssertionError: ?statu...
+FAILED test_fix_defects.py::test_04_d3_post_validation - AssertionError: 非法...
+FAILED test_fix_defects.py::test_05_d3_post_creates_valid - AssertionError: i...
+FAILED test_fix_defects.py::test_06_d4_transition_rules - AssertionError: 需...
+FAILED test_fix_defects.py::test_07_d5_stats_full_scope - AssertionError: sta...
+FAILED test_fix_defects.py::test_08_d6_data_dir_volume_and_append - Assertion...
+FAILED test_fix_defects.py::test_09_hidden_cases - AssertionError: item 要 tr...
+8 failed, 2 passed in 57.33s

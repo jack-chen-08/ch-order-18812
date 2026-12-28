@@ -1,0 +1,15 @@
+PASS     1 task/TASK.md           命中 task/TASK.md
+PASS     2 starter|initial/       starter|initial 文件数 17
+PASS     3 solution/ + CHANGES    solution 文件 19，CHANGES 有
+PASS     4 verifier/ 独立 oracle    verifier 文件 11 / DESIGN.md 有 / oracle 有 / 隐藏夹具 有
+PASS     5 verifier/mutations/    变异体文件 2 / 汇总 有
+PASS     6 verifier/variant/      variant 文件 3
+PASS     7 三类基线证据                 初始 有 / 空提交 有 / 参考解 有
+PASS     8 docs 四件                {'RUBRIC': '有', 'BLOCKING': '有', 'SOURCES': '有', 'REVIEW': '有'}
+PASS     9 test_package.py        命中 verifier/test_package.py
+PASS    10 evidence/INDEX.md      evidence/INDEX.md 有（表行 14）
+PASS    11 run_evidence.py        命中 scripts/run_evidence.py
+PASS    12 试做/限制声明                试做声明 有 / 已知边界 有
+PASS    13 赢家外壳四件                 {'README': '有', 'docs/orders': '有', 'SHA256SUMS(逐文件 78/79)': '有', 'ENVIRONMENT': '有'}
+
+== 13/13 PASS, 0 MISSING ==

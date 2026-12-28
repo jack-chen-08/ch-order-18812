@@ -1,0 +1,9 @@
+# variant · 另一套正确实现（verifier/variant/overlay 覆盖 query.js + /api/requests，应全绿）
+
+复跑命令：python3 scripts/run_matrix.py --only variant
+期望：10 passed（假阳性 = 0：判的是口径不是写法）
+实跑：pytest exit=0 末行：10 passed in 42.15s
+
+--- 原始输出（末尾 40 行）---
+..........                                                               [100%]
+10 passed in 42.15s

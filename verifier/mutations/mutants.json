@@ -1,0 +1,83 @@
+{
+  "note": "每个变异体只回滚一处修复（相对 solution），用来证明验证器不是摆设。must_fail 是必须红的那条用例。",
+  "mutants": [
+    {
+      "id": "M1",
+      "defect": "D1",
+      "title": "排序方向写反（升序）",
+      "must_fail": ["test_02_d1_list_order_newest_first"],
+      "patches": [
+        {
+          "file": "src/lib/query.js",
+          "find": "    if (a.date !== b.date) return a.date < b.date ? 1 : -1;\n    if (a.id !== b.id) return a.id < b.id ? 1 : -1;",
+          "replace": "    if (a.date !== b.date) return a.date < b.date ? -1 : 1;\n    if (a.id !== b.id) return a.id < b.id ? -1 : 1;"
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "defect": "D2",
+      "title": "状态筛选被吃掉（返回全部）",
+      "must_fail": ["test_03_d2_status_filter"],
+      "patches": [
+        {
+          "file": "src/lib/query.js",
+          "find": "  if (!status || status === 'all') return rows;\n  return rows.filter((r) => r.status === status);",
+          "replace": "  return rows;"
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "defect": "D3",
+      "title": "建单去掉 qty 范围校验",
+      "must_fail": ["test_04_d3_post_validation"],
+      "patches": [
+        {
+          "file": "src/routes/api/requests/+server.js",
+          "find": "  const qty = Number(body.qty);\n  if (!Number.isInteger(qty) || qty < QTY_MIN || qty > QTY_MAX) {\n    return json({ error: 'qty_invalid', min: QTY_MIN, max: QTY_MAX }, { status: 400 });\n  }",
+          "replace": "  const qty = Number(body.qty);"
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "defect": "D4",
+      "title": "状态迁移不校验合法性",
+      "must_fail": ["test_06_d4_transition_rules"],
+      "patches": [
+        {
+          "file": "src/routes/api/requests/[id]/status/+server.js",
+          "find": "  if (!transitionAllowed(row.status, next)) {\n    return json({ error: 'bad_transition', from: row.status, to: next }, { status: 409 });\n  }\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "defect": "D5",
+      "title": "统计只算待审批行（口径错）",
+      "must_fail": ["test_07_d5_stats_full_scope"],
+      "patches": [
+        {
+          "file": "src/routes/api/stats/+server.js",
+          "find": "  return json(computeStats(listRequests()));\n}",
+          "replace": "  return json(computeStats(listRequests().filter((r) => r.status === 'pending')));\n}"
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "defect": "D6",
+      "title": "dataDir 写死 cwd/data（忽略 DATA_DIR）",
+      "must_fail": ["test_08_d6_data_dir_volume_and_append"],
+      "patches": [
+        {
+          "file": "src/lib/store.js",
+          "find": "export function dataDir() {\n  const env = process.env.DATA_DIR;\n  return env && env.trim() ? env.trim() : path.join(process.cwd(), 'data');\n}",
+          "replace": "export function dataDir() {\n  return path.join(process.cwd(), 'data');\n}"
+        }
+      ]
+    }
+  ]
+}

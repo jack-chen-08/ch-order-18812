@@ -1,0 +1,9 @@
+# reference · 参考解 solution（应全绿 10/10）
+
+复跑命令：cd <包根> && python3 -m pytest verifier/test_fix_defects.py -q --tb=short
+期望：10 passed（真 build + 真起服务 + 真 HTTP + 真浏览器）
+实跑：pytest exit=0 末行：10 passed in 36.34s
+
+--- 原始输出（末尾 40 行）---
+..........                                                               [100%]
+10 passed in 36.34s

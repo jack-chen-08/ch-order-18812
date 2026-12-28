@@ -1,0 +1,37 @@
+{
+  "order": "18812",
+  "title": "领用台 · 办公物资领用登记与审批台账（SvelteKit 全栈 · 缺陷修复）",
+  "port": 3020,
+  "page_h1": "领用台",
+  "endpoints": {
+    "health": "/api/health",
+    "requests": "/api/requests",
+    "status": "/api/requests/{id}/status",
+    "stats": "/api/stats"
+  },
+  "statuses": ["pending", "approved", "rejected"],
+  "qty_min": 1,
+  "qty_max": 50,
+  "stats_keys": ["total", "pending", "approved", "rejected", "qtyTotal"],
+  "dom": {
+    "list": "#request-list li",
+    "stat_total": "[data-testid=stat-total]",
+    "stat_qty": "[data-testid=stat-qty]",
+    "filter_pending": "[data-testid=filter-pending]"
+  },
+  "seed_rows": [
+    {"id": "R-1001", "item": "A4 复印纸", "dept": "研发部", "qty": 2, "status": "pending", "date": "2026-12-20"},
+    {"id": "R-1002", "item": "白板笔", "dept": "市场部", "qty": 5, "status": "approved", "date": "2026-12-21"},
+    {"id": "R-1003", "item": "订书机", "dept": "研发部", "qty": 1, "status": "rejected", "date": "2026-12-22"},
+    {"id": "R-1004", "item": "文件夹", "dept": "财务部", "qty": 10, "status": "pending", "date": "2026-12-23"},
+    {"id": "R-1005", "item": "A4 复印纸", "dept": "财务部", "qty": 3, "status": "approved", "date": "2026-12-24"}
+  ],
+  "defects": [
+    {"id": "D1", "name": "列表排序（date 倒序、同日期 id 倒序）"},
+    {"id": "D2", "name": "状态筛选（?status= 生效；页面筛选生效）"},
+    {"id": "D3", "name": "建单校验（item/dept 非空、qty 1..50 整数、date YYYY-MM-DD）"},
+    {"id": "D4", "name": "状态迁移（仅 pending→approved|rejected；非法 409；缺 id 404）"},
+    {"id": "D5", "name": "统计恒为全量口径（不随筛选变化）"},
+    {"id": "D6", "name": "数据落 DATA_DIR 卷且追加不覆写"}
+  ]
+}

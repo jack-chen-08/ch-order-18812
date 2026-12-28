@@ -1,0 +1,10 @@
+[cases] solution: PASS (passed=10)
+[initial] starter: FAIL failed=7 passed=3
+[variant] overlay: PASS (passed=10)
+[mutant M1] D1 排序方向写反（升序）: CAUGHT
+[mutant M2] D2 状态筛选被吃掉（返回全部）: CAUGHT
+[mutant M3] D3 建单去掉 qty 范围校验: CAUGHT
+[mutant M4] D4 状态迁移不校验合法性: CAUGHT
+[mutant M5] D5 统计只算待审批行（口径错）: CAUGHT
+[mutant M6] D6 dataDir 写死 cwd/data（忽略 DATA_DIR）: CAUGHT
+MATRIX: OK

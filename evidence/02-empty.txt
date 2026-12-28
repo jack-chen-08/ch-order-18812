@@ -1,0 +1,7 @@
+# empty · 空提交（原样交 starter，一行不改）——应红/判 0
+
+本题是缺陷修复题：空提交 == 初始 workspace 原样交回，与 evidence/01-initial.txt 同一份产物。
+复跑命令：VC_APP=<包根>/starter python3 -m pytest verifier/test_fix_defects.py -q --tb=short
+期望：FAIL（A 段 6 条缺陷一条没过 → 判「未修完」，0 分）
+实跑见 01-initial.txt：pytest exit=1 failed=7 passed=3
+结论：空提交 0 分（rubric 要求 D1–D6 全修才进 B/C 计分）。
